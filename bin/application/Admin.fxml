@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane prefHeight="537.0" prefWidth="571.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="application.AdminController">
+    <left>
+        <VBox prefHeight="500.0" prefWidth="175.0" spacing="10" style="-fx-padding: 15; -fx-border-color: aqua; -fx-border-width: 10;">
+            <children>
+            <Label prefHeight="20.0" prefWidth="162.0" text="ADMIN PAGE" textFill="BLUE">
+               <font>
+                  <Font name="System Bold Italic" size="18.0" />
+               </font>
+            </Label>
+               <Button fx:id="addCustomerButton" mnemonicParsing="false" onAction="#handleAddCustomerButtonAction" prefHeight="25.0" prefWidth="116.0" style="-fx-background-color: green;" text="Add Customer" textFill="WHITE" />
+                
+<Button fx:id="addDriverButton" mnemonicParsing="false" onAction="#handleAddDriverButtonAction" prefHeight="25.0" prefWidth="117.0" style="-fx-background-color: green;" text="Add Driver" textFill="WHITE" />
+                
+             <Button fx:id="addVehicleButton" mnemonicParsing="false" onAction="#handleAddVehicleButtonAction" prefHeight="25.0" prefWidth="115.0" style="-fx-background-color: green;" text="Add Vehicle" textFill="WHITE" />
+                <Button fx:id="updateCustomerButton" mnemonicParsing="false" onAction="#handleupdateCustomerButtonAction" prefHeight="25.0" prefWidth="116.0" style="-fx-background-color: #d026b7;" text="Update Customer" textFill="WHITE" />
+                <Button fx:id="updateDriverButton" mnemonicParsing="false" onAction="#handleupdateDriverButtonAction" prefHeight="25.0" prefWidth="117.0" style="-fx-background-color: #d026b7;" text="Update Driver" textFill="WHITE" />
+                <Button fx:id="updateVehicleButton" mnemonicParsing="false" onAction="#handleupdateVehicleButtonAction" prefHeight="25.0" prefWidth="118.0" style="-fx-background-color: #d026b7;" text="Update Vehicle" textFill="WHITE" />
+              <Button fx:id="deleteCustomerButton" mnemonicParsing="false" onAction="#handleDeleteCustomerButtonAction" prefHeight="25.0" prefWidth="115.0" style="-fx-background-color: red;" text="Delete Customer" textFill="WHITE" />
+               <Button fx:id="deleteDriverButton" mnemonicParsing="false" onAction="#handleDeleteDriverButtonAction" prefHeight="25.0" prefWidth="116.0" style="-fx-background-color: red;" text="Delete Driver" textFill="WHITE" />
+                <Button fx:id="deleteVehicleButton" mnemonicParsing="false" onAction="#handleDeleteVehicleButtonAction" prefHeight="25.0" prefWidth="115.0" style="-fx-background-color: red;" text="Delete Vehicle" textFill="WHITE" />
+                <Button fx:id="showCustomerButton" mnemonicParsing="false" onAction="#handleCustomersButtonAction" prefHeight="25.0" prefWidth="116.0" style="-fx-background-color: orange;" text="Show Customers" textFill="WHITE" />
+                <Button fx:id="showDriverButton" mnemonicParsing="false" onAction="#handleDriversButtonAction" prefHeight="25.0" prefWidth="119.0" style="-fx-background-color: orange;" text="Show Drivers" textFill="WHITE" />
+                <Button fx:id="showVehicleButton" mnemonicParsing="false" onAction="#handleVehiclesButtonAction" prefHeight="25.0" prefWidth="119.0" style="-fx-background-color: orange;" text="Show Vehicles" textFill="WHITE" />
+           <Button fx:id="logoutbutton" mnemonicParsing="false" onAction="#handleLogoutButtonAction" prefHeight="27.0" prefWidth="119.0" style="-fx-background-color: aqua;" text="LOGOUT" textFill="WHITE">
+    <font>
+        <Font name="System Bold" size="12.0" />
+    </font>
+</Button>
+
+            </children>
+        </VBox>
+    </left>
+    
+    <center>
+        <TabPane fx:id="tabPane" prefHeight="537.0" prefWidth="417.0" tabClosingPolicy="UNAVAILABLE">
+            <tabs>
+                <Tab text="Customers">
+                    <content>
+                        <TableView fx:id="customerTableView" prefHeight="491.0" prefWidth="417.0">
+                            <columns>
+                            <TableColumn prefWidth="98.6666693687439" text="ID" />
+                                <TableColumn fx:id="customerNameColumn" prefWidth="99.33338165283203" text="Name" />
+                                <TableColumn fx:id="customerAddressColumn" prefWidth="85.99998474121094" text="Address" />
+                                <TableColumn fx:id="customerContactColumn" prefWidth="104.66668701171875" text="Contact" />
+                            </columns>
+                        </TableView>
+                    </content>
+                </Tab>
+                <Tab text="Drivers">
+                    <content>
+                        <TableView fx:id="driverTableView">
+                            <columns>
+                             <TableColumn prefWidth="87.99998219808003" text="ID" />
+                                <TableColumn fx:id="driverNameColumn" prefWidth="93.33325958251953" text="Name" />
+                                <TableColumn fx:id="driverContactColumn" prefWidth="75.99998474121094" text="Contact" />
+                                <TableColumn fx:id="driverLicenseColumn" prefWidth="132.66668701171875" text="License Number" />
+                            </columns>
+                        </TableView>
+                    </content>
+                </Tab>
+                <Tab text="Vehicles">
+                    <content>
+                        <TableView fx:id="vehicleTableView">
+                            <columns>
+                             <TableColumn prefWidth="93.33329518636128" text="ID" />
+                                <TableColumn fx:id="vehicleMakeColumn" prefWidth="90.00000762939453" text="Make" />
+                                <TableColumn fx:id="vehicleModelColumn" prefWidth="71.99998474121094" text="Model" />
+                                <TableColumn fx:id="vehiclePlateNumberColumn" prefWidth="133.99996948242188" text="Plate Number" />
+                            </columns>
+                        </TableView>
+                    </content>
+                </Tab>
+            </tabs>
+        </TabPane>
+    </center>
+</BorderPane>
